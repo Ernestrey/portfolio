@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // При обновлении начинаем просмотр с первого экрана.
+    const navigation = performance.getEntriesByType('navigation')[0];
+    if (navigation && navigation.type === 'reload') {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+      window.addEventListener('pageshow', () => {
+        const resetScroll = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        resetScroll();
+        requestAnimationFrame(() => requestAnimationFrame(resetScroll));
+      }, { once: true });
+    }
+  </script>
+  <meta name="description" content="Портфолио веб-дизайнера Алены Войновой">
+  <title>Алена Войнова — портфолио</title>
+  <link rel="stylesheet" href="styles.css?v=20261216-5"><link rel="stylesheet" href="layout-20261207.css?v=20">
+  <link rel="stylesheet" href="shared.css?v=10">
+  <link rel="stylesheet" href="home.css?v=6">
+</head>
+<body>
+  <main>
+    <section class="intro" aria-labelledby="hero-title">
+      <div data-shared-header="home"></div>
+      <div class="hero" id="top">
+        <h1 id="hero-title" aria-label="портфолио"><span>порт</span><span>фолио</span></h1>
+        <div class="hero-art" aria-label="Фотоколлаж Алены Войновой">
+          <div class="hero-layer hero-laptop"><img src="assets/hero-laptop.webp" alt=""><img class="hero-sticker hero-sticker-yellow" src="assets/design-dec07/10061.webp" alt=""></div>
+          <div class="hero-layer hero-coffee"><img src="assets/hero-coffee.webp" alt=""><img class="hero-sticker hero-sticker-pink" src="assets/design-dec07/e6803.webp" alt=""></div>
+          <div class="hero-layer hero-portrait"><img src="assets/hero-portrait-cutout.webp" alt="Алена Войнова"></div>
+        </div>
+        <div class="label label-landings"><span class="text-display-small">лендинги</span><img src="assets/048f4.svg" alt=""></div>
+        <div class="label label-print"><span class="text-display-small">полиграфия</span><img src="assets/arrow-print-updated.svg" alt=""></div>
+        <div class="label label-sites"><span class="text-display-small">сайты</span><img src="assets/3eb97.svg" alt=""></div>
+      </div>
+    </section>
+    <section class="about" id="about" aria-label="Обо мне">
+      <div class="trim" aria-hidden="true"></div>
+      <div class="about-content">
+        <div class="about-art">
+          <p class="about-copy">
+            <span>я веб-дизайнер с опытом верстки.<img loading="lazy" class="about-icon-binder" src="assets/home/binder.webp" alt=""></span>
+            <span>конструкторы научили меня спрашивать</span>
+            <span><em>«как это собрать?»</em>, а&nbsp;дизайн —</span>
+            <span><em>«что&nbsp;еще&nbsp;придумать?»</em>.<img loading="lazy" class="about-icon-star" src="assets/home/star.webp" alt=""> разбираюсь,</span>
+            <span>что&nbsp;важно бренду, превращаю задачу</span>
+            <span>в&nbsp;идею и&nbsp;придаю ей&nbsp;форму<img loading="lazy" class="about-icon-ring" src="assets/home/ring.webp" alt=""></span>
+          </p>
+          <div class="about-decor" aria-hidden="true">
+            <img loading="lazy" class="about-sticker" src="assets/home/sticker.webp" alt="">
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="cases" id="cases" aria-label="Мои кейсы">
+      <div class="about-rings" aria-hidden="true"></div>
+      <div class="cases-stage">
+        <div class="case-note" aria-hidden="true"><span class="text-display-small">карточки<br>можно<br>перетаскивать</span><img loading="lazy" src="assets/arrow-cases-updated.svg" alt=""></div>
+        <div class="case-decor" aria-hidden="true"><img loading="lazy" class="case-decor-left" src="assets/home/left.webp" alt=""><img loading="lazy" class="case-decor-right" src="assets/home/right.webp" alt=""><img loading="lazy" class="case-decor-center" src="assets/home/center.webp" alt=""><img loading="lazy" class="case-decor-star" src="assets/design-dec07/2ba7b.webp" alt=""></div>
+        <div class="case-index">
+          <span>мои кейсы:</span>
+          <div class="case-index-list">
+            <a href="case-template.html?project=ipbl" data-case="case-ipbl">ipbl <span>2025</span></a>
+            <a href="case-template.html?project=dolitek" data-case="case-dolitek">долитек <span>2026</span></a>
+            <a href="case-template.html?project=arakai" data-case="case-arakai">аракай <span>2025</span></a>
+          </div>
+        </div>
+        <a href="case-template.html?project=arakai" draggable="false" aria-label="Открыть кейс аракай. Карточку можно перемещать стрелками" class="case-card case-arakai" id="case-arakai"><div class="case-card-heading"><span>аракай</span><span>2025</span></div><img loading="lazy" class="case-image" src="assets/home/arakai.webp" alt="Обложка проекта аракай"><img loading="lazy" class="case-clip" src="assets/home/clip-arakai.webp" alt=""></a>
+        <a href="case-template.html?project=ipbl" draggable="false" aria-label="Открыть кейс ipbl. Карточку можно перемещать стрелками" class="case-card case-ipbl" id="case-ipbl"><div class="case-card-heading"><span>ipbl</span><span>2025</span></div><img loading="lazy" class="case-image" src="assets/home/ipbl.webp" alt="Обложка проекта ipbl"><img loading="lazy" class="case-clip" src="assets/home/clip-ipbl.webp" alt=""></a>
+        <a href="case-template.html?project=dolitek" draggable="false" aria-label="Открыть кейс долитек. Карточку можно перемещать стрелками" class="case-card case-dolitek" id="case-dolitek"><div class="case-card-heading"><span>долитек</span><span>2026</span></div><img loading="lazy" class="case-image" src="assets/home/dolitek.webp" alt="Обложка проекта долитек"><img loading="lazy" class="case-clip" src="assets/home/clip-dolitek.webp" alt=""></a>
+      </div>
+    </section>
+    <div data-shared-contacts="home"></div>
+  </main>
+  <button class="back-to-top" type="button" aria-label="Вернуться наверх" tabindex="-1">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+<script src="header.js?v=1" defer></script>
+<script src="contacts.js?v=2" defer></script>
+<script src="navigation.js?v=20270106" defer></script>
+<script src="hero.js?v=2" defer></script>
+<script src="cases.js?v=5" defer></script>
+</body>
+</html>

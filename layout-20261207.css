@@ -1,0 +1,137 @@
+/* Макет от 7 декабря. Секции идут в потоке; размеры коллажа и доски
+   ограничены своими контейнерами, чтобы их было проще адаптировать. */
+body { cursor: url('assets/cursors/default.png?v=2') 4 2, auto; }
+body { cursor: -webkit-image-set(url('assets/cursors/default.png?v=2') 1x, url('assets/cursors/default@2x.png') 2x) 4 2, auto; }
+body.is-selecting-text, body.is-selecting-text * { cursor: url('assets/cursors/text.png?v=2') 8 12, text; }
+body.is-selecting-text, body.is-selecting-text * { cursor: -webkit-image-set(url('assets/cursors/text.png?v=2') 1x, url('assets/cursors/text@2x.png') 2x) 8 12, text; }
+a, a *, button, button *, .case-card, .case-card *, .case-card.is-dragging { cursor: url('assets/cursors/pointer.png?v=2') 7 1, pointer; }
+a, a *, button, button *, .case-card, .case-card *, .case-card.is-dragging { cursor: -webkit-image-set(url('assets/cursors/pointer.png?v=2') 1x, url('assets/cursors/pointer@2x.png') 2x) 7 1, pointer; }
+
+
+.intro {
+  height: 773px;
+  background-image: url('assets/design-dec07/95037.webp');
+  background-position: center top;
+  background-size: cover;
+}
+.intro .trim { position: absolute; inset: auto 0 0; height: 89px; z-index: 4; }
+.intro .lace { width: 1440px; height: 89px; }
+.intro .lace img { width: 240px; height: 89px; }
+.header nav a:first-child, .header nav a:last-child { width: auto; }
+.header nav { font-size: 20px; }
+.hero { overflow: visible; }
+/* Сохраняем пропорции фотографии при изменении ширины окна. */
+.hero-portrait {
+  height: auto;
+  aspect-ratio: 380 / 459;
+}
+.hero h1 { font-size: clamp(54px, 15.28vw, 220px); }
+.hero-sticker { position: absolute; width: 30px !important; height: 30px !important; }
+.hero-sticker-yellow { left: 37%; top: 27%; transform: rotate(41.4deg); }
+.hero-sticker-pink { left: -2%; top: 7%; transform: rotate(-21.28deg); }
+
+.cases { padding: 100px 0; }
+.cases-stage { width: 100%; max-width: 1440px; height: 723.35px; margin: auto; }
+.case-grid { left: 50%; top: 0; width: min(1168.97px, 100%); height: 723.35px; transform: translateX(-50%); }
+.case-grid img { width: 100%; height: 100%; object-fit: contain; }
+.case-index {
+  width: 456px;
+  border-radius: 0;
+  background: transparent url('assets/design-dec07/b6280.png') center / 100% 100% no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 20%));
+}
+.case-index-list a { gap: 10px; }
+.case-note { left: calc(50% + 517.51px); top: 170px; width: 138px; padding: 0; }
+.case-note span { max-width: 100%; }
+.case-card, .case-arakai, .case-dohod, .case-ipbl { z-index: 2; width: 278px; height: auto; }
+.case-card-heading { height: 15px; }
+.case-image, .case-arakai .case-image, .case-dohod .case-image, .case-ipbl .case-image { height: 163px; }
+.case-dohod .case-image { object-fit: contain; background: #053726; }
+.case-dolitek { left: 303.55px; top: 171.43px; }
+.case-dohod { left: 196.36px; top: 458.3px; }
+.case-ipbl { left: 475.92px; top: 336.4px; }
+.case-arakai { left: 756.54px; top: 147.83px; }
+.case-invest { left: 964.29px; top: 306.51px; }
+.case-praktika { left: 743.17px; top: 496.68px; --rest-rotation: 8deg; }
+.case-decor { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.case-decor img { position: absolute; object-fit: contain; }
+.case-decor-left { left: 285px; top: 135px; width: 50px; transform: rotate(-13.94deg); }
+.case-decor-right { left: 1105px; top: 565px; width: 50px; transform: rotate(15deg); }
+.case-decor-center { left: 723px; top: 188px; width: 50px; }
+.case-decor-star { left: 511px; top: 68px; width: 40px; }
+
+.about {
+  position: relative;
+  z-index: auto;
+  margin: 0;
+  min-height: 747px;
+  display: grid;
+  place-items: center;
+  background: url('assets/design-dec07/87df7.webp') left top / 346.8px 657.6px repeat;
+}
+.about-rings { position: absolute; z-index: 2; width: min(501px, 70%); height: auto; top: -84px; left: 50%; transform: translateX(-50%); pointer-events: none; }
+.about-content { width: min(802px, 100%); min-height: 535px; padding: 70px 90px; display: grid; place-items: center; background: url('assets/design-dec07/3405c.webp') center / 100% 100% no-repeat; }
+.about-art { position: relative; display: flex; align-items: center; justify-content: center; width: min(588px, 100%); min-height: 0; }
+.about-copy { width: min(588px, 100%); font: italic 40px/1.111 'Roboto Condensed', sans-serif; letter-spacing: -.08em; }
+.about-copy em { font-style: inherit; }
+.about-gap { position: relative; display: inline-block; width: 55px; height: 1em; margin: 0 8px; vertical-align: -0.2em; }
+.about-gap:has(.about-icon-star) { width: 50px; margin-right: 0; }
+.about-gap-last { width: 60px; margin-right: 0; }
+.about-gap img { position: absolute; display: block; max-width: none; object-fit: contain; left: 50%; top: calc(50% + 11px); transform: translate(-50%, -50%); }
+.about-decor { position: absolute; inset: 0; pointer-events: none; }
+.about-decor img { position: absolute; display: block; object-fit: contain; margin: 0; }
+.about-icon-binder { width: 55px; height: 56px; }
+.about-icon-star { width: 50px; height: 50px; }
+.about-icon-lips { width: 60px; height: 40px; }
+.about-sticker { width: 40px; height: 39.78px; left: -16px; top: -34px; transform: rotate(-30deg); }
+
+.contacts { position: relative; overflow: visible; }
+.contacts-stage { height: 475px; gap: 100px; padding: 0 50px 20px; overflow: visible; }
+.contact-lace { top: -45px; height: 89px; z-index: 1; justify-content: center; overflow: hidden; }
+.contact-lace img { width: 240px; height: 89px; }
+.contacts-content { width: 100%; margin: 0; gap: 20px; }
+.contacts h2 { height: auto; line-height: 175px; }
+.contact-links { height: auto; gap: 20px; line-height: normal; }
+.contact-links a { display: flex; flex-direction: row; align-items: center; gap: 10px; }
+.contact-links img { display: block; width: 30px; height: 32px; object-fit: contain; }
+.footer { position: relative; inset: auto; width: 100%; flex: none; }
+.contact-star-pink, .contact-star-sage { position: absolute; width: 40px; height: 40px; object-fit: contain; pointer-events: none; }
+.contact-star-pink { right: 10%; top: 63px; }
+.contact-star-sage { left: 10%; bottom: 60px; }
+
+@media (max-width: 1100px) {
+  .cases { height: auto; }
+  .cases-stage { width: 1440px; max-width: none; transform: scale(calc(100vw / 1440px)); transform-origin: top left; margin-bottom: calc((100vw / 1440px - 1) * 723.35px); }
+  .contacts { height: auto; }
+  .contacts-stage { width: 100%; max-width: 1440px; transform: none; }
+  .contacts h2 { font-size: clamp(54px, 7.8vw, 112px); }
+}
+@media (max-width: 600px) {
+  .intro { height: 620px; }
+  .cases { padding: 70px 20px; }
+  .cases-stage { width: 100%; height: auto; margin: 0; transform: none; }
+  .case-card, .case-arakai, .case-dohod, .case-ipbl { left: auto; top: auto; width: auto; height: auto; }
+  .case-index { width: auto; }
+  .case-image, .case-arakai .case-image, .case-dohod .case-image, .case-ipbl .case-image { height: auto; }
+  .case-decor { display: none; }
+  .about { min-height: 0; padding: 60px 20px; }
+  .about-content { min-height: 360px; padding: 45px 30px; }
+  .about-copy { font-size: clamp(25px, 6vw, 36px); }
+  .about-decor { display: none; }
+  .about-gap { width: 0; margin: 0; }
+  .about-gap img { display: none; }
+  .about-rings { top: -35px; }
+  .contacts-stage { height: auto; min-height: 330px; padding: 70px 20px 20px; gap: 36px; }
+  .contacts h2 { font-size: clamp(38px, 9vw, 64px); line-height: 1; white-space: normal; }
+  .footer { margin: 0; }
+}
+
+/* Общая насыщенность для текста Roboto Condensed. */
+.header nav, .footer nav, .about-copy, .case-index-list, .case-card-heading, .contact-links {
+  font-weight: 350;
+}
+
+.header nav, .footer nav {
+  line-height: 15px;
+}

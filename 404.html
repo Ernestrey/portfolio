@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>404 — Алена Войнова</title>
+  <meta name="portfolio-base" content="auto">
+  <script>
+    // Для неизвестного URL проверяем существование страницы сайта в первом каталоге.
+    const configured = document.querySelector('meta[name="portfolio-base"]').content;
+    const base = document.createElement('base');
+    base.href = location.protocol === 'file:' ? './' : configured === 'auto' ? '/' : configured;
+    document.head.append(base);
+    async function resolveBase() {
+      const parts = location.pathname.split('/').filter(Boolean);
+      if (configured !== 'auto' || parts.length < 2 || location.protocol === 'file:') return;
+      const prefix = '/' + parts[0] + '/';
+      if (location.pathname === prefix + '404.html') {
+        base.href = prefix;
+        return;
+      }
+      try {
+        const response = await fetch(prefix + '404.html', {redirect: 'error', mode: 'same-origin'});
+        if (response.ok && (await response.text()).includes('<meta name="portfolio-base"')) base.href = prefix;
+      } catch { /* Если папка отсутствует, остаемся в корне сайта. */ }
+    }
+    const ready = resolveBase();
+  </script>
+  <style>
+    body[hidden]{display:none}
+    body .lost { position:relative; width:min(100%,1440px); margin:auto; container-type:inline-size; overflow:clip; }
+    .lost .header { position:absolute; top:0; left:0; }
+    .lost main { position:relative; height:max(580px,48.61111cqw); --dy:max(0px,calc(290px - 24.30556cqw)); }
+    .lost picture,.lost h1,.lost p,.lost main a { position:absolute; margin:0; }
+    .lost picture { pointer-events:none; }
+    .lost img { display:block; width:100%; height:100%; }
+    .lost .pink { left:18.81944cqw; top:calc(var(--dy) + 11.31944cqw); width:2.69735cqw; height:2.69738cqw; }
+    .lost .pink2 { left:86.55707cqw; top:calc(var(--dy) + 39.19591cqw); width:2.08333cqw; height:2.08333cqw; }
+    .lost .sage { left:77.29167cqw; top:calc(var(--dy) + 13.68056cqw); width:2.08333cqw; height:2.08333cqw; }
+    .lost .sage2 { left:1.38889cqw; top:calc(var(--dy) + 27.22222cqw); width:2.08333cqw; height:2.08333cqw; }
+    .lost .yellow { left:20.76389cqw; top:calc(var(--dy) + 35.20833cqw); width:2.94054cqw; height:2.94047cqw; }
+    .lost .yellow2 { left:95.83333cqw; top:calc(var(--dy) + 8.47222cqw); width:2.84587cqw; height:2.84589cqw; }
+    .lost .star { left:24.09966cqw; top:calc(var(--dy) + 0cqw); width:53.26104cqw; height:48.1877cqw; }
+    .lost .bug { left:45.25472cqw; top:calc(var(--dy) + 18.28584cqw); width:8.88279cqw; height:8.93251cqw; }
+
+    .lost .left,.lost .right { width:31px; height:21px; transform:translateX(-50%); }
+    .lost .left { left:26.94444%; top:calc(var(--dy) + 17.88cqw); }
+    .lost .right { left:67.29167%; top:calc(var(--dy) + 31.285cqw); }
+    .lost p,.lost h1 { font:400 20px/18px Whimsy,cursive; letter-spacing:-.01em; text-align:center; transform:translateX(-50%); text-box-trim:trim-both; text-box-edge:cap alphabetic; white-space:nowrap; }
+    .lost .oops { left:26.94444%; bottom:calc(100% - var(--dy) - 17.22222cqw); }
+    .lost .invite { left:67.29167%; top:calc(var(--dy) + 33.40278cqw); }
+    .lost h1 { left:50%; top:calc(var(--dy) + 16.94444cqw); font-size:15.27778cqw; line-height:1; letter-spacing:-.03em; width:1.32273em; text-align:left; }
+    .lost h1 span { display:inline-block; width:.89em; }
+    .lost h1 i { position:absolute; opacity:0; }
+    .lost main a { left:calc(50% - 71px); top:calc(var(--dy) + 30cqw); width:142px; height:24px; text-align:center; font:350 20px/24px 'Roboto Condensed',sans-serif; letter-spacing:-.05em; background:var(--pink); border-radius:30px; color:inherit; text-decoration:none; }
+    .lost main a::after { content:''; position:absolute; inset:-10px 0; }
+    .lost main a:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+    @media(min-width:701px) and (max-width:1199px){
+      .lost p {font-size:clamp(16px,1.66cqw,20px);line-height:.92}
+      .lost .invite {top:calc(var(--dy) + 31.285cqw + 31px)}
+      .lost .oops {bottom:calc(100% - var(--dy) - 17.88cqw + 10px)}
+      .lost .pink {margin-left:-32px}
+    }
+    @media(max-width:700px){
+      body .lost{max-width:490px}
+      .lost main {height:max(567px,145.38462cqw); --dy:max(0px,calc(283.5px - 72.69231cqw))}
+      .lost .header{padding-inline:10px}
+    .lost .pink { left:90cqw; top:calc(var(--dy) + 43.33335cqw); width:6.63962cqw; height:6.6397cqw; }
+    .lost .pink2 { left:5.12821cqw; top:calc(var(--dy) + 81.02564cqw); width:5.12821cqw; height:5.12821cqw; }
+    .lost .sage { left:70.76923cqw; top:calc(var(--dy) + 118.71795cqw); width:5.12821cqw; height:5.12821cqw; }
+    .lost .sage2 { left:14.35897cqw; top:calc(var(--dy) + 24.10256cqw); width:5.12821cqw; height:5.12821cqw; }
+    .lost .yellow { left:63.84615cqw; top:calc(var(--dy) + 11.02564cqw); width:7.00521cqw; height:7.00527cqw; }
+    .lost .yellow2 { left:30.76923cqw; top:calc(var(--dy) + 126.41026cqw); width:7.00521cqw; height:7.00526cqw; }
+    .lost .star { left:3.22216cqw; top:calc(var(--dy) + 24.10256cqw); width:96.77784cqw; height:97.14784cqw; }
+    .lost .bug { left:44.10206cqw; top:calc(var(--dy) + 64.87114cqw); width:11.27604cqw; height:11.40587cqw; }
+
+      .lost h1 {top:calc(var(--dy) + 63.58974cqw);font-size:18.97436cqw;width:1.32432em}
+      .lost main a {top:calc(var(--dy) + 82.05128cqw)}
+      .lost p {font-size:16px;line-height:15px}
+      .lost .left,.lost .right{width:21px;height:14px}
+      .lost .left {left:19.35897%;top:calc(var(--dy) + 54.48718cqw)}
+      .lost .right {left:84.48718%;top:calc(var(--dy) + 85.76923cqw)}
+      .lost .oops {left:19.35897%;bottom:calc(100% - var(--dy) - 54.48718cqw + 10px)}
+      .lost .invite {left:84.48718%;top:calc(var(--dy) + 85.76923cqw + 23.5px)}
+    }
+  </style>
+</head>
+<body hidden>
+  <div class="lost">
+    <div data-shared-header="case"></div>
+    <main>
+    <picture class="pink" aria-hidden="true"><source media="(max-width:700px)" data-srcset="assets/lost/pink-m.webp"><img alt="" data-src="assets/lost/pink.webp"></picture>
+    <picture class="pink2" aria-hidden="true"><source media="(max-width:700px)" data-srcset="assets/lost/pink2-m.webp"><img alt="" data-src="assets/lost/pink2.webp"></picture>
+    <picture class="sage" aria-hidden="true"><source media="(max-width:700px)" data-srcset="assets/lost/sage-m.webp"><img alt="" data-src="assets/lost/sage.webp"></picture>
+    <picture class="sage2" aria-hidden="true"><source media="(max-width:700px)" data-srcset="assets/lost/sage2-m.webp"><img alt="" data-src="assets/lost/sage2.webp"></picture>
+    <picture class="yellow" aria-hidden="true"><source media="(max-width:700px)" data-srcset="assets/lost/yellow-m.webp"><img alt="" data-src="assets/lost/yellow.webp"></picture>
+    <picture class="yellow2" aria-hidden="true"><source media="(max-width:700px)" data-srcset="assets/lost/yellow2-m.webp"><img alt="" data-src="assets/lost/yellow2.webp"></picture>
+    <picture class="star" aria-hidden="true"><source media="(max-width:700px)" data-srcset="assets/lost/star-m.webp"><img alt="" data-src="assets/lost/star.webp"></picture>
+    <picture class="bug" aria-hidden="true"><source media="(max-width:700px)" data-srcset="assets/lost/bug-m.webp"><img alt="" data-src="assets/lost/bug.webp"></picture>
+    <picture class="left" aria-hidden="true"><source media="(max-width:700px)" data-srcset="assets/lost/left-m.svg"><img alt="" data-src="assets/lost/left.svg"></picture>
+    <picture class="right" aria-hidden="true"><source media="(max-width:700px)" data-srcset="assets/lost/right-m.svg"><img alt="" data-src="assets/lost/right.svg"></picture>
+
+      <h1 aria-label="404"><span>4</span><i>0</i>4</h1>
+      <p class="oops">упс! кажется,<br>страница<br>потерялась</p>
+      <p class="invite">давайте<br>перейдем<br>к&nbsp;работам</p>
+      <a href="index.html#cases">смотреть кейсы</a>
+    </main>
+  </div>
+  <div data-shared-contacts="case"></div>
+  <noscript><style>body[hidden]{display:block}</style></noscript>
+<script>
+  // Запрашиваем файлы только после определения корня проекта.
+  ready.then(async () => {
+    const assets = ['styles.css?v=20261216-6', 'layout-20261207.css?v=20', 'shared.css?v=10'];
+    const styles = assets.map(href => new Promise(resolve => {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      link.onload = link.onerror = resolve;
+      document.head.append(link);
+    }));
+    for (const source of document.querySelectorAll("[data-srcset]")) source.srcset = source.dataset.srcset;
+    for (const image of document.querySelectorAll('[data-src]')) image.src = image.dataset.src;
+    for (const src of ['header.js?v=1', 'contacts.js?v=3', 'navigation.js?v=20270106']) {
+      await new Promise(resolve => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.onload = script.onerror = resolve;
+        document.body.append(script);
+      });
+    }
+    await Promise.all(styles);
+    document.body.hidden = false;
+    document.dispatchEvent(new Event('portfolio-ready'));
+  });
+</script>
+</body>
+</html>
