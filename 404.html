@@ -26,6 +26,12 @@
       } catch { /* Если папка отсутствует, остаемся в корне сайта. */ }
     }
     const ready = resolveBase();
+    ready.then(() => document.head.insertAdjacentHTML('beforeend', `
+      <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+      <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+      <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+      <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="assets/apple-touch-icon.png">
+    `));
   </script>
   <style>
     body[hidden]{display:none}
