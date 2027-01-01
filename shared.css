@@ -157,14 +157,15 @@
 @media (min-width:701px) {
   .portfolio-loading span:last-child { transform:translate(-.033em,.069em); }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .portfolio-loading i { animation:star-rise 2.1s ease-in-out infinite; }
-  .portfolio-loading i:nth-child(2) { animation-delay:.22s; }
-  .portfolio-loading i:last-child { animation-delay:.44s; }
+.portfolio-loading i {
+  --end:33;
+  --range:33;
+  filter:blur(clamp(0px, calc((var(--end) - var(--progress, 0)) * 5px / var(--range)), 5px));
 }
-@keyframes star-rise {
-  0%, 44%, 100% { transform:translateY(0); }
-  22% { transform:translateY(-3px); }
+.portfolio-loading i:nth-child(2) { --end:66; }
+.portfolio-loading i:last-child { --end:100; --range:34; }
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-loading i { transition:filter 300ms ease; }
 }
 /* Сохраняем перенос Figma, в том числе при округлении шрифтов браузером. */
 .contacts .contacts-content h2 { transform: scaleX(.95); }

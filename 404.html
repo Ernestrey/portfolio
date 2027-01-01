@@ -118,7 +118,7 @@
 <script>
   // Запрашиваем файлы только после определения корня проекта.
   ready.then(async () => {
-    const assets = ['styles.css?v=20261216-6', 'layout-20261207.css?v=20', 'shared.css?v=10'];
+    const assets = ['styles.css?v=20261216-6', 'layout-20261207.css?v=20', 'shared.css?v=12'];
     const styles = assets.map(href => new Promise(resolve => {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
@@ -128,7 +128,7 @@
     }));
     for (const source of document.querySelectorAll("[data-srcset]")) source.srcset = source.dataset.srcset;
     for (const image of document.querySelectorAll('[data-src]')) image.src = image.dataset.src;
-    for (const src of ['header.js?v=1', 'contacts.js?v=3', 'navigation.js?v=20270106']) {
+    for (const src of ['header.js?v=1', 'contacts.js?v=3', 'navigation.js?v=20270107']) {
       await new Promise(resolve => {
         const script = document.createElement('script');
         script.src = src;

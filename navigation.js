@@ -180,6 +180,7 @@ function showPortfolioLoader() {
   for (const type of events) window.addEventListener(type, dismiss, {capture:true, passive:type === 'wheel'});
   function update() {
     const progress = Math.floor(++settled * 100 / tasks.length);
+    panel.style.setProperty('--progress', progress);
     panel.lastElementChild.textContent = progress + '%';
     panel.setAttribute('aria-valuenow', progress);
     if (settled === tasks.length) finish();
