@@ -3,25 +3,176 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preload" href="styles.css?v=20270108" as="style">
+  <link rel="preload" href="layout-20261207.css?v=20" as="style">
+  <link rel="preload" href="shared.css?v=13" as="style">
+  <link rel="preload" as="script" href="navigation.js?v=20270108">
+  <link rel="preload" as="image" fetchpriority="high" href="assets/layers/load-7411.webp">
+  <link rel="preload" as="image" fetchpriority="high" href="assets/layers/load-7414.webp">
+  <link rel="preload" as="image" fetchpriority="high" href="assets/layers/load-7415.webp">
+  <script>
+    if (location.protocol !== 'file:') {
+      for (const name of ['whimsy','roboto-condensed']) {
+        const font = document.createElement('link');
+        font.rel='preload'; font.as='font'; font.type='font/woff2'; font.crossOrigin='anonymous';
+        font.href='assets/'+name+'.woff2';
+        document.head.append(font);
+      }
+    }
+  </script>
+  <script>
+    const project = new URLSearchParams(location.search).get('project') || 'arakai';
+    const mobileCover = matchMedia('(max-width:700px)').matches;
+    const fabrics = mobileCover ? {arakai:'fabric-m',dolitek:'7-cloth',ipbl:'8-cloth'} : {arakai:'fabric-d',dolitek:'2-cloth',ipbl:'3-cloth'};
+    if (Object.prototype.hasOwnProperty.call(fabrics,project) && innerHeight > (mobileCover ? 543 : 660)) {
+      const fabric = document.createElement('link');
+      fabric.rel='preload'; fabric.as='image'; fabric.fetchPriority='high';
+      fabric.href='assets/projects/'+fabrics[project]+'.webp';
+      document.head.append(fabric);
+    }
+  </script>
   <title>Кейс — Алена Войнова</title>
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
   <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=20261216-6">
-  <link rel="stylesheet" href="layout-20261207.css?v=20">
-  <link rel="stylesheet" href="shared.css?v=12"><link rel="stylesheet" href="project.css?v=9">
+
   <script src="case-copy.js" defer></script><script src="case-layouts.js?v=4" defer></script>
   <script src="header.js?v=1" defer></script>
   <script src="case-layers.js?v=5" defer></script>
-  <script src="project.js?v=6" defer></script>
+  <script src="project.js?v=7" defer></script>
+<style>
+.portfolio-loading {
+  box-sizing:border-box; position:fixed; inset:0; z-index:15000; pointer-events:auto; touch-action:none;
+  background:#fffefa; color:#3b522c; display:flex; align-items:flex-end;
+  justify-content:space-between; padding:0 min(3.47223vw,50px) min(7.143vh,50px);
+  font:350 min(2.778vw,40px)/.7 "Roboto Condensed",sans-serif;
+  letter-spacing:-.08em; white-space:nowrap;
+}
+.portfolio-loading span:last-child {
+  font:400 min(15.278vw,220px)/.764 Whimsy,system-ui; letter-spacing:-.03em;
+}
+.portfolio-loading div {
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:min(471px,75vw,100vh); aspect-ratio:471/141;
+}
+.portfolio-loading i {
+  position:absolute; aspect-ratio:1; background: center/contain no-repeat;
+}
+.portfolio-loading i:first-child { left:6.37%; top:8.28%; width:27.49%; background-image:url(assets/layers/load-7411.webp); }
+.portfolio-loading i:nth-child(2) { left:38.11%; top:22.09%; width:21.23%; background-image:url(assets/layers/load-7414.webp); }
+.portfolio-loading i:last-child { right:6.37%; top:0; width:29.97%; background-image:url(assets/layers/load-7415.webp); }
+@media (max-width:700px) {
+  .portfolio-loading { padding-inline:15px; font-size:min(5.946vw,22px); line-height:.7273; }
+  .portfolio-loading span:last-child { font-size:min(20vw,74px); line-height:.77; }
+  .portfolio-loading div { width:min(306px,90vw,100vh); aspect-ratio:306/113; }
+  .portfolio-loading i:first-child { left:0; top:7.9%; width:33.85%; }
+  .portfolio-loading i:nth-child(2) { left:35.62%; top:18.58%; width:26.14%; }
+  .portfolio-loading i:last-child { right:0; width:36.9%; }
+}
+
+.portfolio-loading span:first-of-type { transform:translateY(.04em) scaleX(1.012); transform-origin:left; }
+.portfolio-loading span:last-child { transform:translate(-.03em,.085em); }
+@media (min-width:701px) {
+  .portfolio-loading span:last-child { transform:translate(-.033em,.069em); }
+}
+.portfolio-loading i {
+  --end:33;
+  --range:33;
+  filter:blur(clamp(0px, calc((var(--end) - var(--progress, 0)) * 5px / var(--range)), 5px));
+}
+.portfolio-loading i:nth-child(2) { --end:66; }
+.portfolio-loading i:last-child { --end:100; --range:34; }
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-loading i { transition:filter 300ms ease; }
+}
+</style>
 </head>
 <body>
+<script>
+// Install before external styles and deferred scripts. No JavaScript means no overlay.
+(() => {
+  const type = performance.getEntriesByType?.('navigation')[0]?.type;
+  let internal = false;
+  try {
+    internal = sessionStorage.getItem('portfolio:next') === location.href;
+    sessionStorage.removeItem('portfolio:next');
+  } catch {}
+  if (location.hash || type === 'back_forward' || performance.navigation?.type === 2) return;
+  if (type === 'reload' || performance.navigation?.type === 1) internal = false;
+  const panel = document.createElement('div');
+  panel.className = 'portfolio-loading';
+  panel.setAttribute('role','progressbar');
+  panel.setAttribute('aria-label','Загрузка');
+  panel.setAttribute('aria-valuenow','0');
+  panel.innerHTML = '<div aria-hidden="true"><i></i><i></i><i></i></div><span>еще пара штрихов…</span><span>0%</span>';
+  const events = ['pagehide','keydown','pointerdown','click','wheel','touchstart'];
+  let reveal, close, earliest = 0;
+  const limit = setTimeout(() => {
+    document.body.hidden = false;
+    finish();
+  }, 8000);
+  function finish() {
+    clearTimeout(reveal);
+    clearTimeout(close);
+    clearTimeout(limit);
+    panel.remove();
+    delete window.portfolioProgress;
+    for (const type of events) window.removeEventListener(type, dismiss, true);
+  }
+  function dismiss(event) {
+    if (panel.isConnected) {
+      if (event.type === 'pointerdown') return;
+      const activation = event.type === 'keydown' && ['Enter', ' '].includes(event.key);
+      if (event.type === 'click' || event.type === 'touchstart' || activation) {
+        if (event.cancelable) event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    }
+    finish();
+  }
+  for (const type of events) window.addEventListener(type, dismiss, {capture:true, passive:type === 'wheel'});
+  window.portfolioProgress = progress => {
+    panel.style.setProperty('--progress', progress);
+    panel.lastElementChild.textContent = progress + '%';
+    panel.setAttribute('aria-valuenow', progress);
+    if (progress < 100) return;
+    const wait = earliest - performance.now();
+    if (wait > 0) close = setTimeout(finish, wait);
+    else finish();
+  };
+  function show() {
+    if (!window.portfolioProgress) return;
+    document.documentElement.append(panel);
+    if (!internal) earliest = performance.now() + 320;
+  }
+  if (internal) reveal = setTimeout(show, 180);
+  else show();
+})();
+</script>
+  <link rel="stylesheet" href="styles.css?v=20270108">
+  <link rel="stylesheet" href="layout-20261207.css?v=20">
+  <link rel="stylesheet" href="shared.css?v=13"><link rel="stylesheet" href="project.css?v=10">
+  <script>
+    // WebKit can run deferred scripts before body styles have been applied.
+  if ('IntersectionObserver' in window && !location.hash) {
+    document.documentElement.classList.add('defer-paper');
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) if (entry.isIntersecting) {
+          entry.target.classList.add('nearby');
+          observer.unobserve(entry.target);
+        }
+      }, {rootMargin:'80px 0px 120px'});
+      document.querySelectorAll('.contacts').forEach(el => observer.observe(el));
+    }, {once:true});
+  }
+  </script>
   <main id="case-content" class="case-page"></main>
   <div data-shared-contacts="case"></div>
   <button class="back-to-top" type="button" aria-label="Вернуться наверх" tabindex="-1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <script src="contacts.js?v=3" defer></script>
-  <script src="navigation.js?v=20270107" defer></script>
+  <script src="contacts.js?v=4" defer></script>
+  <script src="navigation.js?v=20270108" defer></script>
   <noscript><style>body noscript{display:block;max-width:48rem;margin:auto;padding:2rem;font:22px/1.3 "Roboto Condensed",sans-serif}noscript details{margin:1rem 0}noscript p{margin-bottom:1rem}</style><a href="index.html#cases">кейсы</a>
 <details><summary>Аракай</summary><h2>вводные</h2><p>Аракай — всесезонный загородный курорт с тремя кластерами, конгресс-холлом и более чем 50 видами досуга. Дома на территории продают как инвестицию: управляющая компания сдает их отдыхающим, а собственник получает доход</p><p>Пришли за лендингом. Изначально лендинг был адресован непрофессиональным инвесторам</p><p>Задача — показать масштаб курорта и объяснить предложение по покупке дома. Сайт планировали собрать на Тильде с интерактивной картой территории</p><p>В процессе вводные менялись: сначала один лендинг разделили на страницы для инвесторов и отдыхающих, затем объединили в новую версию для профессиональных инвесторов</p><p>Веб-дизайнер в Clan.rock · 2025</p><h2>что сделала</h2><p>Самостоятельно вела дизайн проекта от структуры до адаптивных макетов</p><p>Перерабатывала структуру и дизайн при смене вводных</p><h2>результат</h2><p>Подготовила адаптивный дизайн лендинга для инвесторов с обзором инфраструктуры курорта</p><p>Проработала карту территории и сценарии взаимодействия с ее объектами</p><p>По финальной дизайн-концепции сайт собрали и запустили на Тильде</p><h2>Собрала прототип и дизайн-концепцию</h2><p>Первый прототип строился вокруг главного предложения: купить дом и получать с него доход. Интонация — «как друг, который объясняет сложное простым языком». По нему я сделала <br>две дизайн-концепции. выбранная концепция была доведена до финала</p><h2>Разделила проект на две страницы</h2><p>Изначально на одном лендинге должны были сойтись сразу две аудитории: инвесторы, которым нужны цифры — доходность, рост, выручка, — и отдыхающие, которым нужно доказательство, что на территории есть чем заняться. Страница выходила перегруженной, было принято решение разделить ее на две</p><p>Подготовила две дизайн-концепции для инвесторов и отдыхающих в единой стилистике с разным наполнением. Переключение между страницами в навигации</p><h2>Пересобрала лендинг под новую аудиторию</h2><p>Когда обновленные дизайн-концепции были готовы, фокус заказчика сместился на профессиональных инвесторов</p><p>Светло-зеленый был фирменным цветом заказчика, и весь проект до этого строился на нем. Палитру сделали темнее с учетом новой аудитории и тона</p><p>пересобрала прототип и дизайн-концепцию. Эта версия стала финальной и вышла в продакшен. Часть готовых блоков переработались под новую аудиторию</p><h2>Разложила инфраструктуру курорта по карточкам кластеров</h2><p>Территория делится на кластеры. Задача была уместить их содержимое на одном лендинге, сохранить читаемость и не растянуть страницу</p><p>Собрала попапы кластеров по одному шаблону. Объекты внутри идут списком — так их можно просмотреть подряд, не выискивая на карте</p><h2>Продумала оформление и размещение карты</h2><p>В первой версии карта располагалась рядом с описанием инфраструктуры. Для объектов предусмотрела иконки с названиями, для домов — маркеры с мини-карточками и переходом к подробной информации. Чтобы увидеть карту целиком, добавила кнопку «Раскрыть карту»</p><p>В обновленной версии карта заняла всю ширину экрана, а описание переместилось под нее. Обновление иконок и маркеров планировалось уже после моего ухода с проекта</p><p>Интерактивность обновленной карты планировали доработать при реализации, но на запущенном сайте она осталась статичной</p><h2>Объединила подробности о доме в одной карточке</h2><p>На лендинге блок продажи кратко знакомит с домом. Подробности собрала в одном попапе, который можно открыть из блока продажи и по клику на маркер дома на карте</p></details>
 <details><summary>Долитек</summary><h2>вводные</h2><p>Долитек поставляет и внедряет оборудование и ПО для автоматизации бизнеса: терминалы сбора данных, сканеры штрихкодов и принтеры этикеток</p><p>Задача — разработать логотип и базовые элементы фирменного стиля, которые передадут технологичный и строгий характер компании</p><p>Веб-дизайнер в Clan.rock · 2026</p><h2>результат</h2><p>Разработала логотип и его версии</p><p>Подобрала цветовую палитру и шрифтовую пару</p><p>Собрала базовый брендбук с правилами использования фирменных элементов</p><h2>Логотип</h2><p>Для логотипа выбрали форму ленты Мебиуса и объединили ее с первой буквой названия компании. Замкнутая лента отсылает к непрерывному движению данных и товаров — процессам, которые автоматизирует компания</p><h2>Цвета и градиенты</h2><p>Цветовая палитра подобрана так, чтобы передать строгий, деловой характер компании и ее связь с технологиями. Для логотипа использовала плавный градиент, который подчеркивает объем ленты и поддерживает идею непрерывного движения</p><h2>Шрифты</h2><p>Для логотипа и заголовков выбран геометричный Montserrat. для основного текста на разных носителях --- IBM Plex Sans. Сочетание шрифтов помогает выстроить типографику с выразительными акцентами и читаемым наборным текстом</p><h2>Брендбук</h2><p>Разработанные элементы айдентики и правила их использования собрала в базовый брендбук. Он помогает сохранять целостность визуального образа компании на разных носителях</p></details>

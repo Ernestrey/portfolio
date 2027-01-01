@@ -174,15 +174,22 @@ function showCards() {
   window.setTimeout(() => casesSection.classList.remove('cases-awaiting'), 1700);
 }
 
-if ('IntersectionObserver' in window && !reducedMotion.matches && casesSection.getBoundingClientRect().top > window.innerHeight) {
+// Use the resting positions, unaffected by the cards' entrance transforms.
+function checkCardArrival() {
+  const firstTop = casesStage.getBoundingClientRect().top + Math.min(...cards.map(card => card.offsetTop));
+  if (!reducedMotion.matches && firstTop > window.innerHeight * .7) return;
+  window.removeEventListener('scroll', checkCardArrival);
+  window.removeEventListener('resize', checkCardArrival);
+  reducedMotion.removeEventListener('change', checkCardArrival);
+  showCards();
+}
+
+if (!reducedMotion.matches) {
   casesSection.classList.add('cases-awaiting');
-  const observer = new IntersectionObserver((entries) => {
-    if (entries.some((entry) => entry.isIntersecting)) {
-      showCards();
-      observer.disconnect();
-    }
-  }, { threshold: 0.12 });
-  observer.observe(casesSection);
+  window.addEventListener('scroll', checkCardArrival, { passive: true });
+  window.addEventListener('resize', checkCardArrival);
+  reducedMotion.addEventListener('change', checkCardArrival);
+  checkCardArrival();
 } else {
   showCards();
 }

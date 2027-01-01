@@ -2,14 +2,9 @@ const backToTop = document.querySelector('.back-to-top');
 
 // Внутренние переходы между страницами; якоря на текущей странице остаются обычными.
 window.navigateWithTransition = (url) => {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    window.location.assign(url);
-    return;
-  }
-  document.body.classList.add('page-leaving');
-  window.setTimeout(() => window.location.assign(url), 220);
+  try { sessionStorage.setItem('portfolio:next', new URL(url, location.href).href); } catch {}
+  window.location.assign(url);
 };
-window.addEventListener('pageshow', () => document.body.classList.remove('page-leaving'));
 
 document.addEventListener('click', (event) => {
   const link = event.target.closest('a[href]');
@@ -122,9 +117,9 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', setupMenus, { once: true });
 } else setupMenus();
 
-// Первый визит в этой вкладке. Ожидаем только шрифты и первый экран.
+// Track only the initial viewport, independently of the full load event.
 function showPortfolioLoader() {
-  if (location.hash || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+  if (!window.portfolioProgress) return;
   const cover = document.querySelector('.intro, .project-cover, .lost');
   if (!cover) return;
   const visible = el => {
@@ -133,58 +128,25 @@ function showPortfolioLoader() {
   };
   const pictures = [...document.images].filter(img => img.loading !== 'lazy' && visible(img));
   const backgrounds = new Set();
-  for (const el of document.querySelectorAll('.intro, .project-star, .project-intro, .project-card, .cover-surface, .about')) {
-    if (!visible(el)) continue;
-    for (const match of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) backgrounds.add(match[1]);
+  for (const el of document.querySelectorAll('.intro, .project-star, .project-intro, .project-card, .cover-surface, .about, .about .trim')) {
+    if (!visible(el) && !(el.matches('.project-intro') && el.getBoundingClientRect().top < innerHeight + 45)) continue;
+    const layers = el.matches('.project-intro') ? ['::before','::after'] : [null];
+    for (const layer of layers) for (const match of getComputedStyle(el,layer).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) backgrounds.add(match[1]);
   }
   for (const url of backgrounds) {
     const image = new Image();
+    image.fetchPriority = 'high';
     image.src = url;
     pictures.push(image);
   }
   const fonts = document.fonts;
-  if (pictures.every(img => img.complete) && fonts?.status !== 'loading') return;
-
-  const panel = document.createElement('div');
-  panel.className = 'portfolio-loading';
-  panel.setAttribute('role', 'progressbar');
-  panel.setAttribute('aria-label', 'Загрузка');
-  panel.innerHTML = '<div aria-hidden="true"><i></i><i></i><i></i></div><span>еще пара штрихов…</span><span>0%</span>';
   const tasks = pictures.map(img => img.decode());
   if (fonts) tasks.push(fonts.load('400 74px Whimsy'), fonts.load('350 22px "Roboto Condensed"'));
   let settled = 0;
-  // Suppress brief flashes on cache hits. Only showing the panel is deferred.
-  const reveal = setTimeout(() => {
-    if (pictures.some(img => !img.complete) || fonts?.status === 'loading') document.body.append(panel);
-  }, 120);
-  const limit = setTimeout(finish, 8000);
-  function finish() {
-    clearTimeout(reveal);
-    clearTimeout(limit);
-    panel.remove();
-    for (const type of events) window.removeEventListener(type, dismiss, true);
-  }
-  function dismiss(event) {
-    if (panel.isConnected) {
-      // Keep the overlay as the mouse target until the click has fired.
-      if (event.type === 'pointerdown') return;
-      const activation = event.type === 'keydown' && ['Enter', ' '].includes(event.key);
-      if (event.type === 'click' || event.type === 'touchstart' || activation) {
-        if (event.cancelable) event.preventDefault();
-        event.stopImmediatePropagation();
-      }
-    }
-    finish();
-  }
-  const events = ['pagehide','keydown','pointerdown','click','wheel','touchstart'];
-  for (const type of events) window.addEventListener(type, dismiss, {capture:true, passive:type === 'wheel'});
   function update() {
-    const progress = Math.floor(++settled * 100 / tasks.length);
-    panel.style.setProperty('--progress', progress);
-    panel.lastElementChild.textContent = progress + '%';
-    panel.setAttribute('aria-valuenow', progress);
-    if (settled === tasks.length) finish();
+    window.portfolioProgress?.(Math.floor(++settled * 100 / tasks.length));
   }
+  if (!tasks.length) window.portfolioProgress(100);
   tasks.forEach(task => task.then(update, update));
 }
 if (document.body.hidden) {

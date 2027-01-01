@@ -91,8 +91,115 @@
       .lost .invite {left:84.48718%;top:calc(var(--dy) + 85.76923cqw + 23.5px)}
     }
   </style>
+<style>
+.portfolio-loading {
+  box-sizing:border-box; position:fixed; inset:0; z-index:15000; pointer-events:auto; touch-action:none;
+  background:#fffefa; color:#3b522c; display:flex; align-items:flex-end;
+  justify-content:space-between; padding:0 min(3.47223vw,50px) min(7.143vh,50px);
+  font:350 min(2.778vw,40px)/.7 "Roboto Condensed",sans-serif;
+  letter-spacing:-.08em; white-space:nowrap;
+}
+.portfolio-loading span:last-child {
+  font:400 min(15.278vw,220px)/.764 Whimsy,system-ui; letter-spacing:-.03em;
+}
+.portfolio-loading div {
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:min(471px,75vw,100vh); aspect-ratio:471/141;
+}
+.portfolio-loading i {
+  position:absolute; aspect-ratio:1; background: center/contain no-repeat;
+}
+.portfolio-loading i:first-child { left:6.37%; top:8.28%; width:27.49%; background-image:url(assets/layers/load-7411.webp); }
+.portfolio-loading i:nth-child(2) { left:38.11%; top:22.09%; width:21.23%; background-image:url(assets/layers/load-7414.webp); }
+.portfolio-loading i:last-child { right:6.37%; top:0; width:29.97%; background-image:url(assets/layers/load-7415.webp); }
+@media (max-width:700px) {
+  .portfolio-loading { padding-inline:15px; font-size:min(5.946vw,22px); line-height:.7273; }
+  .portfolio-loading span:last-child { font-size:min(20vw,74px); line-height:.77; }
+  .portfolio-loading div { width:min(306px,90vw,100vh); aspect-ratio:306/113; }
+  .portfolio-loading i:first-child { left:0; top:7.9%; width:33.85%; }
+  .portfolio-loading i:nth-child(2) { left:35.62%; top:18.58%; width:26.14%; }
+  .portfolio-loading i:last-child { right:0; width:36.9%; }
+}
+
+.portfolio-loading span:first-of-type { transform:translateY(.04em) scaleX(1.012); transform-origin:left; }
+.portfolio-loading span:last-child { transform:translate(-.03em,.085em); }
+@media (min-width:701px) {
+  .portfolio-loading span:last-child { transform:translate(-.033em,.069em); }
+}
+.portfolio-loading i {
+  --end:33;
+  --range:33;
+  filter:blur(clamp(0px, calc((var(--end) - var(--progress, 0)) * 5px / var(--range)), 5px));
+}
+.portfolio-loading i:nth-child(2) { --end:66; }
+.portfolio-loading i:last-child { --end:100; --range:34; }
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-loading i { transition:filter 300ms ease; }
+}
+</style>
 </head>
 <body hidden>
+<script>
+// Install before external styles and deferred scripts. No JavaScript means no overlay.
+(() => {
+  const type = performance.getEntriesByType?.('navigation')[0]?.type;
+  let internal = false;
+  try {
+    internal = sessionStorage.getItem('portfolio:next') === location.href;
+    sessionStorage.removeItem('portfolio:next');
+  } catch {}
+  if (location.hash || type === 'back_forward' || performance.navigation?.type === 2) return;
+  if (type === 'reload' || performance.navigation?.type === 1) internal = false;
+  const panel = document.createElement('div');
+  panel.className = 'portfolio-loading';
+  panel.setAttribute('role','progressbar');
+  panel.setAttribute('aria-label','Загрузка');
+  panel.setAttribute('aria-valuenow','0');
+  panel.innerHTML = '<div aria-hidden="true"><i></i><i></i><i></i></div><span>еще пара штрихов…</span><span>0%</span>';
+  const events = ['pagehide','keydown','pointerdown','click','wheel','touchstart'];
+  let reveal, close, earliest = 0;
+  const limit = setTimeout(() => {
+    document.body.hidden = false;
+    finish();
+  }, 8000);
+  function finish() {
+    clearTimeout(reveal);
+    clearTimeout(close);
+    clearTimeout(limit);
+    panel.remove();
+    delete window.portfolioProgress;
+    for (const type of events) window.removeEventListener(type, dismiss, true);
+  }
+  function dismiss(event) {
+    if (panel.isConnected) {
+      if (event.type === 'pointerdown') return;
+      const activation = event.type === 'keydown' && ['Enter', ' '].includes(event.key);
+      if (event.type === 'click' || event.type === 'touchstart' || activation) {
+        if (event.cancelable) event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    }
+    finish();
+  }
+  for (const type of events) window.addEventListener(type, dismiss, {capture:true, passive:type === 'wheel'});
+  window.portfolioProgress = progress => {
+    panel.style.setProperty('--progress', progress);
+    panel.lastElementChild.textContent = progress + '%';
+    panel.setAttribute('aria-valuenow', progress);
+    if (progress < 100) return;
+    const wait = earliest - performance.now();
+    if (wait > 0) close = setTimeout(finish, wait);
+    else finish();
+  };
+  function show() {
+    if (!window.portfolioProgress) return;
+    document.documentElement.append(panel);
+    if (!internal) earliest = performance.now() + 320;
+  }
+  if (internal) reveal = setTimeout(show, 180);
+  else ready.then(show);
+})();
+</script>
   <div class="lost">
     <div data-shared-header="case"></div>
     <main>
@@ -118,7 +225,7 @@
 <script>
   // Запрашиваем файлы только после определения корня проекта.
   ready.then(async () => {
-    const assets = ['styles.css?v=20261216-6', 'layout-20261207.css?v=20', 'shared.css?v=12'];
+    const assets = ['styles.css?v=20270108', 'layout-20261207.css?v=20', 'shared.css?v=13'];
     const styles = assets.map(href => new Promise(resolve => {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
@@ -128,7 +235,7 @@
     }));
     for (const source of document.querySelectorAll("[data-srcset]")) source.srcset = source.dataset.srcset;
     for (const image of document.querySelectorAll('[data-src]')) image.src = image.dataset.src;
-    for (const src of ['header.js?v=1', 'contacts.js?v=3', 'navigation.js?v=20270107']) {
+    for (const src of ['header.js?v=1', 'contacts.js?v=4', 'navigation.js?v=20270108']) {
       await new Promise(resolve => {
         const script = document.createElement('script');
         script.src = src;

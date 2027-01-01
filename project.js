@@ -108,7 +108,15 @@
   addProjectLink(-1, 'предыдущий проект');
   addProjectLink(1, 'следующий проект');
 
+  const papers = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      const node = entry.target;
+      node.style.backgroundImage = node.dataset.paper;
+      papers.unobserve(node);
+    }
+  }, {rootMargin:'180px 0px'}) : null;
   function render(){
+    papers?.disconnect();
     const focusedLink = projectSwitch.contains(document.activeElement) && document.activeElement;
     const active=dialog.open?pictures[index]:document.activeElement.closest('.gallery-item')?.querySelector('img');
     pictures=[];
@@ -152,7 +160,7 @@
         }else if(n.role==='stamp'||n.role==='connector'){
           node=el('div','gallery-'+n.role,area);
           node.setAttribute('aria-hidden','true');
-          node.style.backgroundImage='url('+asset(n.key,'svg')+')';
+          node.style.backgroundImage='url('+asset(n.key,'svg')+(n.role==='stamp'?'?v=2':'')+')';
         }else if(n.role==='cover'){
           node=el('img','cover-art',area);
           node.alt='';node.src=asset(n.key);node.fetchPriority='high';
@@ -189,7 +197,11 @@
     }
     copy.intro.forEach((block,j)=>{
       const card=el('div','project-card',intro);
-      card.style.backgroundImage='url('+asset('sheet'+i+'-'+j)+')';
+      const paper='url('+asset('sheet'+i+'-'+j)+')';
+      if (j && papers) {
+        card.dataset.paper=paper;
+        papers.observe(card);
+      } else card.style.backgroundImage=paper;
       card.style.minHeight=layout.intro[j]+'px';
       textBlock(block,card,true);
     });
